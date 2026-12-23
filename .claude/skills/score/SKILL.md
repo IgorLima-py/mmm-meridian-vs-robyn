@@ -26,10 +26,12 @@ resolved — do not "just run the scorer anyway".
 python analysis/oracle.py --out runs/oracle/results
 ```
 
-Fits four oracle rungs that are handed the true adstock and Hill parameters, and
-scores them like any other estimator. It aborts if the rebuilt `World` disagrees
-with the committed `national.csv` by more than 1e-6 relative — **that abort means
-the committed data and the generator have drifted apart**, which invalidates
+Fits six oracle rungs and exports them in the same schema as the tools, so step 3
+scores them like any other estimator. L1–L4 are handed the true adstock and Hill
+parameters; L6 and L7 get the closest shape that Meridian's and Robyn's v1 setups
+can express (L5 was retired, `docs/PLAN.md` §8.6). It aborts if the rebuilt
+`World` disagrees with the committed `national.csv` by more than 1e-6 relative —
+**that abort means the committed data and the generator have drifted apart**, which invalidates
 every ground-truth comparison in the repo. Investigate; do not regenerate the
 data to make the message go away.
 

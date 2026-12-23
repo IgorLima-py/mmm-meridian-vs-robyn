@@ -38,8 +38,8 @@ rodar em qualquer lugar. Documentar no PLAN o setup exato de cada ambiente.
 
 ## Duas máquinas
 
-O trabalho alterna entre dois PCs, ambos com o repositório clonado. O handoff
-entre eles é **git + `docs/STATUS.md`** — nunca outra coisa:
+O trabalho alterna entre duas máquinas, cada uma com o seu clone. O handoff
+entre elas é **git + `docs/STATUS.md`** — nunca outra coisa:
 
 - **Nunca trocar de máquina sem `/tchau`** (commit + push). Sempre abrir com
   `/oi` (pull). Trabalho não commitado não existe na outra máquina.
@@ -52,9 +52,9 @@ entre eles é **git + `docs/STATUS.md`** — nunca outra coisa:
 - Runs longos: começar e terminar na mesma máquina. Se um run ficou pela metade,
   anotar no STATUS antes do `/tchau`.
 - **Papéis:** a **Karen** (desktop, GPU NVIDIA, admin OK) é a máquina de runs —
-  ambientes WSL2 e Fases 1, 3 e 4 do PLAN. O **Dell** (laptop, **sem admin**)
-  faz o trabalho sem ferramenta pesada — Fases 2, 5 e 6 (simulador, scoring,
-  análise, escrita). A identificação é por GPU no `/oi` (nunca por hostname —
+  ambientes WSL2 e Fases 1, 3 e 4 do PLAN. O **Mac** faz o trabalho sem
+  ferramenta pesada — Fases 2, 5 e 6 (simulador, scoring, análise, escrita). A
+  identificação é por sistema e GPU no `/oi` (nunca por hostname —
   hostname de máquina não entra em arquivo do repo).
 
 ## A primeira sessão — planejamento (antes de qualquer código)
@@ -86,13 +86,13 @@ razão de ser.
 1. `git pull`. **Conflito → pare e avise** antes de qualquer outra coisa.
    Mudança local não commitada não é motivo para parar: diga quais arquivos e
    siga (trabalho em andamento na mesma máquina é o caso normal).
-2. **Reconheça a máquina** e anuncie na primeira linha da resposta. Rode
-   `(Get-CimInstance Win32_VideoController).Name`:
+2. **Reconheça a máquina** e anuncie na primeira linha da resposta. Rode no Bash
+   `uname -s` e, se não der `Darwin`, `nvidia-smi -L`:
    - GPU NVIDIA presente (RTX 4070 Super) → **Karen** (desktop, admin OK):
      máquina de runs — ambientes WSL2, tudo que precisa de GPU ou de R.
-   - Só Intel Graphics → **Dell** (laptop, sem admin): análise e escrita.
-     **Nunca** tentar WSL2 ou qualquer instalação que exija admin aqui.
-   - Em dúvida (GPU inesperada), pergunte ao Igor em vez de assumir.
+   - `Darwin` → **Mac**: análise e escrita. Os runs do Meridian e do Robyn ficam
+     na Karen; não monte os ambientes deles aqui.
+   - Em dúvida (nenhum dos dois), pergunte ao Igor em vez de assumir.
 3. O ponteiro é o `docs/PROXIMO.md` e a fila inteira é o bloco 2, "A fila", do
    `docs/ROADMAP.md`. **Se o hook `SessionStart` já injetou o
    bloco `docs/PROXIMO.md pede:`, use-o — não releia o arquivo.** Se o
