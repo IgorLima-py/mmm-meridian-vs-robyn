@@ -21,13 +21,13 @@ perfil; nenhuma fatia escreve modelo e esforço direto.
 |---|---|---|---|
 | `leve`    | haiku  | low    | ler, resumir, exportar |
 | `ajuste`  | sonnet | low    | corrigir texto, renomear, uma conta só |
-| `padrao`  | sonnet | medium | fatia mecânica, tela, worker, chamada de rede, run longo |
-| `dificil` | opus   | high   | schema, serviço de fundo, quebrar arquivo, análise nova |
-| `replan`  | opus   | xhigh  | replanejar, pesquisar frente nova, decidir escopo, pré-registrar |
+| `padrao`  | sonnet | low    | fatia mecânica, tela, worker, chamada de rede, run longo |
+| `dificil` | opus   | low    | schema, serviço de fundo, quebrar arquivo, análise nova |
+| `replan`  | opus   | high   | replanejar, pesquisar frente nova, decidir escopo, pré-registrar |
 | `publicacao` | opus | xhigh | escrever e auditar texto que vai a público (escolha do Igor, 27/09; a v1 usou opus/max na C4 e na C6) |
 
 **Regra de correção:** consertar o que uma fatia entregou errado usa **o modelo daquela fatia e
-um nível de esforço acima**. Quem errou não foi o modelo, foi o orçamento de pensar.
+um nível de esforço acima**. Quem errou não foi o modelo, foi o orçamento de pensar. As exceções: Sonnet errou, refaz em **opus/low**; o `dificil` errou em low, refaz em **high**.
 
 ---
 
@@ -212,7 +212,7 @@ mais e o `README.md` cita `article/part-2.md`.
 
 ### C15 — A checagem de recuperabilidade como ferramenta reutilizável
 
-`dificil` · opus · high · forma: sessao · máquina: qualquer · plan mode: não · contexto: limpo antes
+`dificil` · opus · low · forma: sessao · máquina: qualquer · plan mode: não · contexto: limpo antes
 
 **persona:** autor de ferramenta pequena para outros analistas, que só confia em exemplo que roda
 **entra:** `analysis/ORACLE.md` ("The reusable part"); `simulation/checks.py` (`channel_snr`);
@@ -239,7 +239,7 @@ bloco `## Recoverability tool audit` do `analysis/AUDIT.md` termina em `VERDICT:
 
 ### C16 — Ambientes e piloto da parte 3 na Karen
 
-`padrao` · sonnet · medium · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
+`padrao` · sonnet · low · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
 
 **persona:** engenheiro de ambiente que trava versão e mede tempo
 **entra:** `envs/` inteiro e `envs/ENVIRONMENT.md`; `docs/BACKLOG.md` item 7 (travar o R);
@@ -270,7 +270,7 @@ sem coluna de erro.
 
 ### C17 — Pré-registro da parte 3
 
-`replan` · opus · xhigh · forma: sessao · máquina: qualquer · plan mode: sim · contexto: limpo antes
+`replan` · opus · high · forma: sessao · máquina: qualquer · plan mode: sim · contexto: limpo antes
 
 **persona:** pesquisador que pré-registra antes de olhar e tenta derrubar o próprio desenho
 **entra:** o bloco 5 deste roadmap; `docs/PLAN.md`; `docs/ROADMAP_V1.md` (spec da C7); a seção
@@ -315,7 +315,7 @@ identificador da licença (ex.: `MIT`, `CC-BY-4.0`) — "unknown" não passa; (3
 
 ### C18 — Simulador da parte 3: gasto endógeno, experimentos nos cinco canais e o estimador de lift
 
-`dificil` · opus · high · forma: sessao · máquina: qualquer · plan mode: não · contexto: limpo antes
+`dificil` · opus · low · forma: sessao · máquina: qualquer · plan mode: não · contexto: limpo antes
 
 **persona:** engenheiro de simulação causal
 **entra:** `docs/PLAN_PART3.md`; `simulation/` inteiro; `recoverability/` (vira o portão por
@@ -347,7 +347,7 @@ depois `git diff --ignore-cr-at-eol --exit-code data/sim/` saem 0 — a v1 não 
 
 ### C19a — Runs do Meridian 2.x
 
-`padrao` · sonnet · medium · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
+`padrao` · sonnet · low · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
 
 **persona:** operador de run longo, que registra tudo e não mexe no setup
 **entra:** `docs/PLAN_PART3.md` (Arms, Versions, N); `runs/meridian/run_meridian.py` (base da
@@ -369,7 +369,7 @@ exige `run.converged` booleano e `run.convergence_detail` não vazio em todos.
 
 ### C19b — Runs do Robyn com calibration_input
 
-`padrao` · sonnet · medium · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
+`padrao` · sonnet · low · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
 
 **persona:** operador de run longo, que registra tudo e não mexe no setup
 **entra:** `docs/PLAN_PART3.md` (Arms, Versions, N, a spec do piloto); `runs/robyn/run_robyn.R`
@@ -389,7 +389,7 @@ cada escalação; runs destacados, com o `STATUS.md` dizendo onde parou se a ses
 
 ### C19c — Runs do PyMC-Marketing (fecha a C7 da v1)
 
-`padrao` · sonnet · medium · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
+`padrao` · sonnet · low · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
 
 **persona:** operador de run longo, que registra tudo e não mexe no setup
 **entra:** `docs/PLAN_PART3.md`; a spec da C7 em `docs/ROADMAP_V1.md` (a armadilha logística ×
@@ -412,7 +412,7 @@ commit do DECISIONS antes do primeiro JSON.
 
 ### C20 — Pontuação da parte 3
 
-`dificil` · opus · high · forma: sessao · máquina: qualquer · plan mode: não · contexto: limpo antes
+`dificil` · opus · low · forma: sessao · máquina: qualquer · plan mode: não · contexto: limpo antes
 
 **persona:** estatístico do harness, que calcula só o que foi pré-registrado
 **entra:** `docs/PLAN_PART3.md` (Metrics, com os títulos das tabelas); `analysis/scoring.py`;
@@ -489,7 +489,7 @@ README e sai 0; (5) `git ls-remote --tags origin part-3` devolve a tag; (6)
 
 ### C23 — Página interativa no GitHub Pages
 
-`padrao` · sonnet · medium · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
+`padrao` · sonnet · low · forma: sessao · máquina: Karen · plan mode: não · contexto: limpo antes
 
 **persona:** designer-engenheiro de visualização de dados
 **entra:** `analysis/out/summary*.md` e `summary*.csv`; `runs/*/results/`; os três artigos; o
